@@ -118,8 +118,11 @@ docs/                    one guide per component; openspec/ holds the specs and 
 
 ```bash
 dotnet test -c Release        # without models the tests that need them are reported as skipped, with the reason
-DIFFRHYTHM2_CKPT=~/models/diffrhythm2 DIFFRHYTHM2_ESPEAK_LIB=... DIFFRHYTHM2_ESPEAK_DATA=... dotnet test -c Release     # the full run
+DIFFRHYTHM2_CKPT=~/models/diffrhythm2 DIFFRHYTHM2_DEVICE=cpu DIFFRHYTHM2_ESPEAK_LIB=... DIFFRHYTHM2_ESPEAK_DATA=... dotnet test -c Release     # the full run
 ```
+
+The tests with the real weights need `DIFFRHYTHM2_CKPT` **and** `DIFFRHYTHM2_DEVICE` (`cpu` or `cuda`; on a GPU also build with `-p:TorchBackend=cuda-linux`).
+There is no silent CPU default: without the device they are skipped, with the reason, instead of starting a long CPU run.
 
 Environment variables and the exact commands are in [CLAUDE.md](CLAUDE.md).
 

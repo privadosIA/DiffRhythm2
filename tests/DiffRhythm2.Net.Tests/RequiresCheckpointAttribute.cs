@@ -2,10 +2,10 @@ using MusicGen.Core.Testing;
 
 namespace DiffRhythm2.Tests;
 
-/// <summary>Checkpoint directory, taken from DIFFRHYTHM2_CKPT (never inside the repo); audio directory from DIFFRHYTHM2_AUDIO_DIR; device from DIFFRHYTHM2_DEVICE (cpu by default, or cuda).</summary>
+/// <summary>Checkpoint directory, taken from DIFFRHYTHM2_CKPT (never inside the repo); audio directory from DIFFRHYTHM2_AUDIO_DIR; device from DIFFRHYTHM2_DEVICE (cpu or cuda; the real-model tests are skipped, with a reason, until it is set).</summary>
 public static class Checkpoint
 {
-    public static readonly CheckpointEnvironment Env = new("DIFFRHYTHM2_CKPT", "DIFFRHYTHM2_AUDIO_DIR", "DIFFRHYTHM2_DEVICE");
+    public static readonly CheckpointEnvironment Env = new("DIFFRHYTHM2_CKPT", "DIFFRHYTHM2_AUDIO_DIR", "DIFFRHYTHM2_DEVICE", deviceRequired: true);
 
     public static string? Dir => Env.Dir;
 
