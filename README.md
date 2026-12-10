@@ -2,7 +2,7 @@
 
 > Part of [Veritmo](https://veritmo.xuxo.net/): a song made with this port, and examples of every other engine, are on its public page (es/en).
 
-C# port (.NET 8 + TorchSharp) of [DiffRhythm2](https://github.com/ASLP-lab/DiffRhythm2), the diffusion model that writes a whole song (voice and accompaniment) from English lyrics and a style text. Everything runs in .NET: the lyrics front end, the style encoder, the diffusion transformer with its block-wise sampler, and the audio decoder. Python is only used as a development-time oracle (the reference outputs the tests compare against are committed).
+C# port (.NET 10 + TorchSharp) of [DiffRhythm2](https://github.com/ASLP-lab/DiffRhythm2), the diffusion model that writes a whole song (voice and accompaniment) from English lyrics and a style text. Everything runs in .NET: the lyrics front end, the style encoder, the diffusion transformer with its block-wise sampler, and the audio decoder. Python is only used as a development-time oracle (the reference outputs the tests compare against are committed).
 
 ```
 lyrics ---> phonemes ---> token ids ---------------------------+
@@ -17,7 +17,7 @@ Status: the whole pipeline is ported and verified stage by stage against the Pyt
 
 | what | notes |
 |---|---|
-| .NET SDK 8 or newer | the library targets `net8.0`; newer runtimes work (`RollForward=Major`) |
+| .NET SDK 10 | the library targets `net10.0` |
 | the model directory | six files, see below |
 | `libespeak-ng` | the phonemizer library. The reference uses **espeak-ng 1.51**; other versions may pronounce some words differently. It is a runtime dependency and is not bundled (GPL-3). Debian 12 has 1.51; `tools/fetch_espeak_reference.sh` copies the exact build out of the reference image |
 | a TorchSharp native backend | `cpu` (default), or `-p:TorchBackend=cuda-linux` / `cuda-windows` for an NVIDIA GPU (libtorch 2.7, CUDA 12.8: runs on Ada and Blackwell cards) |
@@ -41,8 +41,8 @@ Status: the whole pipeline is ported and verified stage by stage against the Pyt
 ```bash
 dotnet build -c Release                                   # add -p:TorchBackend=cuda-linux for the GPU
 export DIFFRHYTHM2_ESPEAK_LIB=/path/to/libespeak-ng.so.1  # if it is not in the system library path
-dotnet src/DiffRhythm2.Cli/bin/Release/net8.0/diffrhythm2.dll check --model ~/models/diffrhythm2
-dotnet src/DiffRhythm2.Cli/bin/Release/net8.0/diffrhythm2.dll generate --model ~/models/diffrhythm2 \
+dotnet src/DiffRhythm2.Cli/bin/Release/net10.0/diffrhythm2.dll check --model ~/models/diffrhythm2
+dotnet src/DiffRhythm2.Cli/bin/Release/net10.0/diffrhythm2.dll generate --model ~/models/diffrhythm2 \
     --lyrics lyrics.txt --style "Pop, Piano, Female vocals, Happy, Bright" --out song.wav --seconds 60 --seed 1234
 ```
 
@@ -63,7 +63,7 @@ The weights are CC-BY-NC-4.0 (non-commercial). Guide: [docs/mulan-audio.md](docs
 ## Serve it over HTTP
 
 ```bash
-DIFFRHYTHM2_CKPT=~/models/diffrhythm2 dotnet src/DiffRhythm2.Service/bin/Release/net8.0/diffrhythm2-service.dll
+DIFFRHYTHM2_CKPT=~/models/diffrhythm2 dotnet src/DiffRhythm2.Service/bin/Release/net10.0/diffrhythm2-service.dll
 # diffrhythm2 service 1 listening on :8788 (models: ...)      then open http://localhost:8788/docs
 curl -s -X POST localhost:8788/generate -H 'Content-Type: application/json' -d '{"lyrics":"[verse]\nHello world\nWe sing along","style":"Pop, Piano","seed":1}'
 ```
@@ -165,7 +165,7 @@ Depends on `musicgen-core` (shared code) and follows the original DiffRhythm2. U
 | [`veritmo`](https://github.com/privadosIA/veritmo) | The server: the HTTP API and its contract, the pipelines (video, images, music, 3D), the run history and the services it starts. | Apache-2.0 |
 | [`dashboards-labs`](https://github.com/privadosIA/dashboards-labs) | The dashboards (Angular) that talk to the server through its OpenAPI contract. | Apache-2.0 |
 | [`forms-lib`](https://github.com/privadosIA/forms-lib) | `@core/dynamic-forms`, the Angular library that draws forms and tables from JSON. | Apache-2.0 |
-| [`heartmula`](https://github.com/privadosIA/heartmula) | C# (.NET 8 + TorchSharp) port of [heartlib](https://github.com/HeartMuLa/heartlib): the HeartMuLa song generator, run by the server as a service. | Apache-2.0 |
+| [`heartmula`](https://github.com/privadosIA/heartmula) | C# (.NET 10 + TorchSharp) port of [heartlib](https://github.com/HeartMuLa/heartlib): the HeartMuLa song generator, run by the server as a service. | Apache-2.0 |
 | [`DiffRhythm2`](https://github.com/privadosIA/DiffRhythm2) (this repository) | C# port of [DiffRhythm2](https://github.com/ASLP-lab/DiffRhythm2): a diffusion model that writes a whole song. | Apache-2.0 |
 | [`lion-clap`](https://github.com/privadosIA/lion-clap) | C# port of [LAION-CLAP](https://github.com/LAION-AI/CLAP): audio and text embeddings, used to recognise songs. | Apache-2.0 |
 | [`musicgen-core`](https://github.com/privadosIA/musicgen-core) | The TorchSharp building blocks shared by the five ports. | Apache-2.0 |

@@ -1,6 +1,6 @@
 # DiffRhythm2.Net
 
-C# port (.NET 8 + TorchSharp) of [DiffRhythm2](https://github.com/ASLP-lab/DiffRhythm2), the lyrics-and-style to song model.
+C# port (.NET 10 + TorchSharp) of [DiffRhythm2](https://github.com/ASLP-lab/DiffRhythm2), the lyrics-and-style to song model.
 This site holds the guides of the repository and the API reference, generated from the XML documentation comments in the source.
 
 ## Where to start

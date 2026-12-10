@@ -62,7 +62,7 @@ done
 [[ "$port" =~ ^[0-9]+$ ]] && (( port >= 1 && port <= 65535 )) || die "the port must be a number from 1 to 65535, got '$port'"
 [[ "$device" =~ ^(cpu|cuda|cuda:[0-9]+)$ ]] || die "the device must be cpu, cuda or cuda:N, got '$device'"
 [[ "$isolation" =~ ^(process|inprocess)$ ]] || die "the isolation must be process or inprocess, got '$isolation'"
-command -v dotnet >/dev/null || die "dotnet is not installed (the .NET 8 runtime or SDK is needed)"
+command -v dotnet >/dev/null || die "dotnet is not installed (the .NET 10 runtime or SDK is needed)"
 
 # The model directory: warn (the service itself reports it too at /health) with the command that fixes it.
 missing=()
@@ -72,12 +72,12 @@ done
 if (( ${#missing[@]} > 0 )); then
   echo "warning: $model lacks: ${missing[*]}" >&2
   echo "         the service starts, but /health says it is not ready. To download and convert everything:" >&2
-  echo "         dotnet $root/src/DiffRhythm2.Cli/bin/Release/net8.0/diffrhythm2.dll install --model '$model' --accept-licenses" >&2
+  echo "         dotnet $root/src/DiffRhythm2.Cli/bin/Release/net10.0/diffrhythm2.dll install --model '$model' --accept-licenses" >&2
 fi
 
 # Build when needed, with the backend the device asks for.
 backend=cpu; [[ "$device" == cuda* ]] && backend=cuda-linux
-out="$root/src/DiffRhythm2.Service/bin/Release/net8.0"
+out="$root/src/DiffRhythm2.Service/bin/Release/net10.0"
 dll="${DIFFRHYTHM2_SERVICE_DLL:-$out/diffrhythm2-service.dll}"
 marker="$out/.torch-backend"
 if [[ -z "${DIFFRHYTHM2_SERVICE_DLL:-}" ]] && { (( rebuild )) || [[ ! -f "$dll" ]] || [[ "$(cat "$marker" 2>/dev/null)" != "$backend" ]]; }; then

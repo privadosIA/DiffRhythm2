@@ -10,7 +10,7 @@ It speaks plain HTTP and is meant for localhost or a trusted network. Put a reve
 dotnet build -c Release                       # add -p:TorchBackend=cuda-linux for a GPU build
 DIFFRHYTHM2_CKPT=~/models/diffrhythm2 \
 DIFFRHYTHM2_ESPEAK_LIB=/usr/lib/libespeak-ng.so.1 \
-dotnet src/DiffRhythm2.Service/bin/Release/net8.0/diffrhythm2-service.dll
+dotnet src/DiffRhythm2.Service/bin/Release/net10.0/diffrhythm2-service.dll
 # diffrhythm2 service 1 listening on :8788 (models: /home/me/models/diffrhythm2)
 ```
 
